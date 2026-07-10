@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kkomi - Korean Cafe</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcfcfc;
+            color: #333;
+        }
+
+        /* Warna Tema Utama */
+        .text-theme { color: #f6a132 !important; }
+        .bg-theme { background-color: #f6a132 !important; }
+        .btn-theme { 
+            background-color: #ffca40; 
+            color: #fff; 
+            font-weight: bold; 
+            border: none;
+        }
+        .btn-theme:hover {
+            background-color: #f6a132;
+            color: #fff;
+        }
+
+        /* Header & Search */
+        .search-bar-group {
+            background-color: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #eaeaea;
+        }
+        .search-bar-group select, .search-bar-group input, .search-bar-group button {
+            border: none;
+            background: transparent;
+            box-shadow: none !important;
+        }
+        .search-bar-group select {
+            border-right: 1px solid #ddd;
+            color: #666;
+            max-width: 150px;
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: #fff;
+            border-radius: 12px;
+            text-align: center;
+            padding: 25px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #f9f9f9;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        .category-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Product Tabs */
+        .product-tabs .nav-link {
+            color: #888;
+            border: none;
+            font-weight: 500;
+            padding: 5px 15px;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+        .product-tabs .nav-link.active {
+            color: #333;
+            border-bottom: 2px solid #f6a132;
+            background: transparent;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: #fff;
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .product-img-wrap {
+            background-color: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-img-wrap img {
+            max-height: 100px;
+            object-fit: contain;
+        }
+        .qty-btn {
+            background: #f5f5f5;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding-top: 40px;
+            padding-bottom: 40px;
+            border-top: 1px solid #eee;
+            background: #fff;
+        }
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .footer-links a:hover { color: #f6a132; }
+        
+        /* Offcanvas Cart Customization */
+        .cart-item { border-bottom: 1px dashed #eee; padding-bottom: 15px; margin-bottom: 15px; }
+        .cart-item:last-child { border-bottom: none; }
+    </style>
+</head>
+<body>
+
+    <header class="py-3 bg-white sticky-top shadow-sm">
+        <div class="container d-flex align-items-center justify-content-between gap-3">
+            <a href="#" class="text-decoration-none">
+                <h2 class="text-theme fw-bold mb-0" style="font-family: cursive;">Kkomi</h2>
+                <small class="text-muted" style="font-size: 10px;">Korean Cafe 스타일</small>
+            </a>
+
+            <div class="input-group search-bar-group flex-grow-1 d-none d-lg-flex" style="max-width: 600px;">
+                <select class="form-select" style="max-width: 150px;">
+                    <option>All Categories</option>
+                    <option>Fruits & Veges</option>
+                    <option>Juices</option>
+                </select>
+                <input type="text" class="form-control" placeholder="Search for more than 20,000 products">
+                <button class="btn px-3 text-muted"><i class="bi bi-search"></i></button>
+            </div>
+
+            <div class="d-flex align-items-center gap-4">
+                <div class="d-none d-md-block text-end">
+                    <small class="text-muted d-block lh-1">For Support?</small>
+                    <strong class="text-dark">+980-34984089</strong>
+                </div>
+                <a href="#" class="text-dark fs-5"><i class="bi bi-person"></i></a>
+                
+                <div class="text-end" style="cursor: pointer;" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <small class="text-muted d-block lh-1">Your Cart <i class="bi bi-caret-down-fill" style="font-size:10px;"></i></small>
+                    <strong class="text-dark">Rp. 70.000</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        
+        <h3 class="fw-bold mb-4">Category</h3>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3 mb-5">
+            <div class="col">
+                <div class="category-card">
+                    <i class="bi bi-tree text-success category-icon"></i>
+                    <h6 class="mb-0 fw-bold fs-6">Fruits & Veges</h6>
+                </div>
+            </div>
+            <div class="col">
+                <div class="category-card">
+                    <i class="bi bi-basket2 text-warning category-icon"></i>
+                    <h6 class="mb-0 fw-bold fs-6">Breads & Sweets</h6>
+                </div>
+            </div>
+            <div class="col">
+                <div class="category-card">
+                    <i class="bi bi-apple text-danger category-icon"></i>
+                    <h6 class="mb-0 fw-bold fs-6">Fruits & Veges</h6>
+                </div>
+            </div>
+            <div class="col">
+                <div class="category-card">
+                    <i class="bi bi-cup-straw text-danger category-icon"></i>
+                    <h6 class="mb-0 fw-bold fs-6">Beverages</h6>
+                </div>
+            </div>
+            <div class="col">
+                <div class="category-card">
+                    <i class="bi bi-egg-fried text-theme category-icon"></i>
+                    <h6 class="mb-0 fw-bold fs-6">Breakfast</h6>
+                </div>
+            </div>
+            <div class="col">
+                <div class="category-card">
+                    <i class="bi bi-box-seam text-success category-icon"></i>
+                    <h6 class="mb-0 fw-bold fs-6">Groceries</h6>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">Barang</h3>
+            <ul class="nav product-tabs">
+                <li class="nav-item"><a class="nav-link active" href="#">ALL</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">FRUITS & VEGES</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">JUICES</a></li>
+            </ul>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+            <div class="col">
+                <div class="card product-card h-100 p-2">
+                    <div class="product-img-wrap rounded">
+                        <img src="https://placehold.co/100x100/ffedcc/f6a132?text=Bananas" alt="Pisang">
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="card-title text-truncate" style="font-size: 13px;">Sunstar Fresh Melon Juice</h6>
+                        <strong class="d-block mb-3">Rp. 20.000</strong>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="qty-btn">-</button>
+                                <span style="font-size: 13px;">1</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="text-muted text-decoration-none" style="font-size: 12px;">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card product-card h-100 p-2">
+                    <div class="product-img-wrap rounded">
+                        <img src="https://placehold.co/100x100/ffedcc/f6a132?text=Cereal" alt="Sereal">
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="card-title text-truncate" style="font-size: 13px;">Sunstar Fresh Melon Juice</h6>
+                        <strong class="d-block mb-3">Rp. 40.000</strong>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="qty-btn">-</button>
+                                <span style="font-size: 13px;">1</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="text-muted text-decoration-none" style="font-size: 12px;">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card product-card h-100 p-2">
+                    <div class="product-img-wrap rounded">
+                        <img src="https://placehold.co/100x100/e0f2e9/28a745?text=Cucumber" alt="Timun">
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="card-title text-truncate" style="font-size: 13px;">Sunstar Fresh Melon Juice</h6>
+                        <strong class="d-block mb-3">Rp. 10.000</strong>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="qty-btn">-</button>
+                                <span style="font-size: 13px;">2</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="text-muted text-decoration-none" style="font-size: 12px;">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card product-card h-100 p-2">
+                    <div class="product-img-wrap rounded">
+                        <img src="https://placehold.co/100x100/e6f2ff/0d6efd?text=Milk" alt="Susu">
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="card-title text-truncate" style="font-size: 13px;">Sunstar Fresh Melon Juice</h6>
+                        <strong class="d-block mb-3">Rp. 60.000</strong>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="qty-btn">-</button>
+                                <span style="font-size: 13px;">1</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="text-muted text-decoration-none" style="font-size: 12px;">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card product-card h-100 p-2">
+                    <div class="product-img-wrap rounded">
+                        <img src="https://placehold.co/100x100/ffedcc/f6a132?text=Bananas" alt="Pisang">
+                    </div>
+                    <div class="card-body p-2">
+                        <h6 class="card-title text-truncate" style="font-size: 13px;">Sunstar Fresh Melon Juice</h6>
+                        <strong class="d-block mb-3">Rp. 20.000</strong>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="qty-btn">-</button>
+                                <span style="font-size: 13px;">1</span>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="text-muted text-decoration-none" style="font-size: 12px;">Add to Cart</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h2 class="text-theme fw-bold mb-3" style="font-family: cursive;">Kkomi</h2>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-youtube"></i></a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 footer-links">
+                    <h6 class="fw-bold mb-3">Ultras</h6>
+                    <a href="#">About us</a>
+                    <a href="#">Conditions</a>
+                    <a href="#">Our journals</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Affiliate Programme</a>
+                    <a href="#">Ultras Press</a>
+                </div>
+                <div class="col-lg-2 col-md-6 footer-links">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Returns & Refunds</a>
+                    <a href="#">Cookie Guidelines</a>
+                    <a href="#">Delivery Information</a>
+                </div>
+                <div class="col-lg-2 col-md-6 footer-links">
+                    <h6 class="fw-bold mb-3">Customer Service</h6>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Returns & Refunds</a>
+                    <a href="#">Cookie Guidelines</a>
+                    <a href="#">Delivery Information</a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3">Subscribe Us</h6>
+                    <p class="text-muted" style="font-size: 13px;">Subscribe to our newsletter to get updates about our grand offers.</p>
+                    <div class="input-group input-group-sm mb-3 border rounded">
+                        <input type="text" class="form-control border-0 bg-light" placeholder="Email Address">
+                        <button class="btn btn-dark" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold text-theme d-flex align-items-center gap-2" id="cartOffcanvasLabel">
+                Your cart <span class="badge bg-warning rounded-circle">3</span>
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            
+            <div class="flex-grow-1 overflow-auto pe-2">
+                <div class="cart-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0 fw-bold fs-6">Growers cider</h6>
+                        <small class="text-muted">Brief description</small>
+                    </div>
+                    <span class="text-muted">Rp. 20.000</span>
+                </div>
+                
+                <div class="cart-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0 fw-bold fs-6">Fresh grapes</h6>
+                        <small class="text-muted">Brief description</small>
+                    </div>
+                    <span class="text-muted">Rp. 40.000</span>
+                </div>
+
+                <div class="cart-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0 fw-bold fs-6">Heinz tomato ketchup</h6>
+                        <small class="text-muted">Brief description</small>
+                    </div>
+                    <span class="text-muted">Rp. 10.000</span>
+                </div>
+            </div>
+
+            <div class="pt-3 border-top mt-auto">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="text-muted fw-bold">Total (Rp)</span>
+                    <strong class="fs-5">Rp. 70.000</strong>
+                </div>
+                <button class="btn btn-theme w-100 py-2 rounded-pill shadow-sm">Continue to checkout</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
